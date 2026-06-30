@@ -41,7 +41,7 @@ Create a GitHub repository, for example:
 acl-data-frontier-tutorial
 ```
 
-Then push this folder:
+Then push this folder manually:
 
 ```bash
 git init
@@ -50,6 +50,12 @@ git commit -m "Create ACL tutorial GitHub Pages site"
 git branch -M main
 git remote add origin https://github.com/<YOUR_USER>/acl-data-frontier-tutorial.git
 git push -u origin main
+```
+
+Or use the helper:
+
+```bash
+./scripts/publish_to_github.sh <YOUR_USER> acl-data-frontier-tutorial
 ```
 
 In GitHub, open:
@@ -76,6 +82,12 @@ Local source PPTX:
 
 ```text
 /Users/apeters/Documents/acl26_tutorial_deck/codex_ppt_acl26_tutorial/codex_ppt_acl26_tutorial.pptx
+```
+
+After the repository is pushed and `gh auth login` is complete, upload the PPTX as a release asset:
+
+```bash
+./scripts/upload_pptx_release.sh
 ```
 
 ## Account Note
