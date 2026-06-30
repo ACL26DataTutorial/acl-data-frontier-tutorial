@@ -35,6 +35,8 @@ python3 -m pip install Pillow
 
 ## Publish to GitHub Pages
 
+See `ACCOUNT_HANDOFF.md` for the account-creation handoff and web-upload path.
+
 Create a GitHub repository, for example:
 
 ```text
