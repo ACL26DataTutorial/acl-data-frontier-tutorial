@@ -14,6 +14,7 @@ OUTLINE = DECK / "outline.md"
 IMAGES = DECK / "origin_image"
 ASSETS = ROOT / "assets"
 EXAMPLES = ASSETS / "examples"
+AUTHOR_IMAGES = ASSETS / "authors"
 
 PPTX_URL = "https://github.com/ACL26DataTutorial/acl-data-frontier-tutorial/releases/download/v1.0/codex_ppt_acl26_tutorial.pptx"
 REPO_URL = "https://github.com/ACL26DataTutorial/acl-data-frontier-tutorial"
@@ -22,42 +23,70 @@ PAGES_URL = "https://acl26datatutorial.github.io/acl-data-frontier-tutorial/"
 AUTHORS = [
     {
         "name": "Lijun Wu",
-        "role": "Data value, reasoning data, and evaluation",
-        "affiliation": "Tutorial presenter",
-        "link": "https://scholar.google.com/scholar?q=Lijun+Wu+OpenDataArena+CaCo+MMFineReason",
+        "role": "Young Scientist; data-centric intelligence, post-training, and evaluation",
+        "affiliation": "Shanghai AI Laboratory",
+        "link": "https://apeterswu.github.io/",
+        "photo": "assets/authors/lijun.webp",
         "initials": "LW",
     },
     {
         "name": "Wentao Zhang",
-        "role": "Executable data workflows and DataFlow",
-        "affiliation": "Tutorial presenter",
-        "link": "https://scholar.google.com/scholar?q=Wentao+Zhang+DataFlow",
+        "role": "Assistant Professor; data-centric AI systems and executable workflows",
+        "affiliation": "Peking University",
+        "link": "https://zwt233.github.io/",
+        "photo": "assets/authors/wentao.webp",
         "initials": "WZ",
     },
     {
         "name": "Conghui He",
-        "role": "Document parsing, OpenDataLab, and multimodal data",
-        "affiliation": "Tutorial presenter",
-        "link": "https://scholar.google.com/scholar?q=Conghui+He+MinerU+OpenDataLab+OmniDocBench",
+        "role": "Young Leading Scientist; open data, document intelligence, and infrastructure",
+        "affiliation": "Shanghai AI Laboratory",
+        "link": "https://conghui.github.io/",
+        "photo": "assets/authors/conghui.webp",
         "initials": "CH",
     },
 ]
 
 SCHEDULE = [
-    ("00:00-00:10", "Opening and tutorial reading protocol"),
-    ("00:10-00:35", "Part 1: data-centric view of LLM development"),
-    ("00:35-01:35", "Part 2: advanced data selection and curation"),
-    ("01:35-02:35", "Part 3: data synthesis for high-quality gaps"),
-    ("02:35-02:55", "Part 4: tools, platforms, and reproducible data work"),
-    ("02:55-03:00", "Takeaways and Q&A"),
+    ("09:00-09:15", "Opening: why LLM progress is increasingly data-centric"),
+    ("09:15-10:30", "Part 1-2: data lifecycle, selection, curation, and multimodal data filtering"),
+    ("10:30-11:00", "Break"),
+    ("11:00-12:10", "Part 3: data synthesis for instruction following, reasoning, multimodal tasks, and agents"),
+    ("12:10-12:25", "Part 4: open-source tools and platforms for reproducible data work"),
+    ("12:25-12:30", "Conclusion: data recipes, evidence, and Q&A"),
 ]
 
 OUTLINE_SECTIONS = [
-    ("Motivation", "Data is treated as a training signal, not just a corpus."),
-    ("Selection", "Quality, deduplication, diversity, safety, and target relevance are measured as data interventions."),
-    ("Synthesis", "Synthetic instruction, reasoning, multimodal, and agent data are useful only with validators."),
-    ("Tools", "DataFlow, MinerU, OpenDataLab, and OpenDataArena make data recipes executable and inspectable."),
-    ("Takeaways", "Choose the data method by first diagnosing the data problem."),
+    ("Data-centric view", "How pretraining, post-training, evaluation, and deployment form a feedback loop around data."),
+    ("Selection and curation", "How quality, deduplication, diversity, safety, data value, and target relevance are measured as interventions."),
+    ("Data synthesis", "How synthetic instruction, reasoning, preference, multimodal, GUI, web, and agent data fill high-value gaps."),
+    ("Tools and platforms", "How DataFlow, MinerU, OpenDataLab, and OpenDataArena make data recipes executable, inspectable, and reusable."),
+    ("Tutorial takeaways", "How to diagnose a data problem, choose the right data operation, and look for evidence that model behavior changed."),
+]
+
+REFERENCES = [
+    ("Bai et al., 2022", "Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback.", "https://arxiv.org/abs/2204.05862"),
+    ("Bayer et al., 2024", "ActiveLLM: Large Language Model-Based Active Learning for Textual Few-Shot Scenarios.", "https://arxiv.org/abs/2405.10808"),
+    ("Chen et al., 2023", "AlpaGasus: Training a Better Alpaca with Fewer Data.", "https://arxiv.org/abs/2307.08701"),
+    ("Gao et al., 2020", "The Pile: An 800GB Dataset of Diverse Text for Language Modeling.", "https://arxiv.org/abs/2101.00027"),
+    ("Gao et al., 2025", "A Strategic Coordination Framework of Small LLMs Matches Large LLMs in Data Synthesis.", "https://arxiv.org/abs/2504.12322"),
+    ("Hubotter et al., 2024", "Efficiently Learning at Test-Time: Active Fine-Tuning of LLMs.", "https://arxiv.org/abs/2410.08020"),
+    ("Lee et al., 2021", "Deduplicating Training Data Makes Language Models Better.", "https://arxiv.org/abs/2107.06499"),
+    ("Li et al., 2022", "Competition-Level Code Generation with AlphaCode.", "https://www.science.org/doi/10.1126/science.abq1158"),
+    ("Liu et al., 2023", "What Makes Good Data for Alignment? A Comprehensive Study of Automatic Data Selection in Instruction Tuning.", "https://arxiv.org/abs/2312.15685"),
+    ("Mitra et al., 2024", "AgentInstruct: Toward Generative Teaching with Agentic Flows.", "https://arxiv.org/abs/2407.03502"),
+    ("Mukherjee et al., 2023", "Orca: Progressive Learning from Complex Explanation Traces of GPT-4.", "https://arxiv.org/abs/2306.02707"),
+    ("Radford et al., 2021", "Learning Transferable Visual Models From Natural Language Supervision.", "https://arxiv.org/abs/2103.00020"),
+    ("Raffel et al., 2020", "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer.", "https://jmlr.org/papers/v21/20-074.html"),
+    ("Schuhmann et al., 2022", "LAION-5B: An Open Large-Scale Dataset for Training Next Generation Image-Text Models.", "https://arxiv.org/abs/2210.08402"),
+    ("Singh et al., 2024", "Aya Dataset: An Open-Access Collection for Multilingual Instruction Tuning.", "https://arxiv.org/abs/2402.06619"),
+    ("Touvron et al., 2023", "Llama 2: Open Foundation and Fine-Tuned Chat Models.", "https://arxiv.org/abs/2307.09288"),
+    ("Wang et al., 2022", "Self-Instruct: Aligning Language Models with Self-Generated Instructions.", "https://arxiv.org/abs/2212.10560"),
+    ("Wei et al., 2022", "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models.", "https://arxiv.org/abs/2201.11903"),
+    ("Wenzek et al., 2019", "CCNet: Extracting High Quality Monolingual Datasets from Web Crawl Data.", "https://arxiv.org/abs/1911.00359"),
+    ("Xu et al., 2023", "WizardLM: Empowering Large Language Models to Follow Complex Instructions.", "https://arxiv.org/abs/2304.12244"),
+    ("Zheng et al., 2023", "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.", "https://arxiv.org/abs/2306.05685"),
+    ("Zhou et al., 2023", "LIMA: Less Is More for Alignment.", "https://arxiv.org/abs/2305.11206"),
 ]
 
 EXAMPLE_SLIDES = [
@@ -76,6 +105,8 @@ BIBTEX = """@inproceedings{wu2026datafrontier,
   author    = {Wu, Lijun and Zhang, Wentao and He, Conghui},
   booktitle = {Tutorial at the Annual Meeting of the Association for Computational Linguistics},
   year      = {2026},
+  month     = {July},
+  note      = {ACL 2026 Tutorial, July 2, 2026, 9:00 AM--12:30 PM},
   url       = {https://acl26datatutorial.github.io/acl-data-frontier-tutorial/}
 }"""
 
@@ -113,6 +144,25 @@ def make_example_image(src: Path, dst: Path) -> None:
         im.save(dst, "WEBP", quality=78, method=6)
 
 
+def make_author_image(src: Path, dst: Path) -> None:
+    try:
+        from PIL import Image
+    except Exception as exc:  # pragma: no cover
+        raise SystemExit("Pillow is required: python3 -m pip install Pillow") from exc
+
+    if not src.exists():
+        return
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    with Image.open(src) as im:
+        im = im.convert("RGB")
+        side = min(im.size)
+        left = (im.width - side) // 2
+        top = (im.height - side) // 2
+        im = im.crop((left, top, left + side, top + side))
+        im = im.resize((320, 320))
+        im.save(dst, "WEBP", quality=86, method=6)
+
+
 def build_assets(slides: dict[int, dict]) -> None:
     if EXAMPLES.exists():
         shutil.rmtree(EXAMPLES)
@@ -134,6 +184,10 @@ def build_assets(slides: dict[int, dict]) -> None:
         if stale.exists():
             stale.unlink()
 
+    make_author_image(AUTHOR_IMAGES / "lijun_source.png", AUTHOR_IMAGES / "lijun.webp")
+    make_author_image(AUTHOR_IMAGES / "wentao_source.jpg", AUTHOR_IMAGES / "wentao.webp")
+    make_author_image(AUTHOR_IMAGES / "conghui_source.jpg", AUTHOR_IMAGES / "conghui.webp")
+
 
 def esc(text: str) -> str:
     return html.escape(text, quote=True)
@@ -143,20 +197,22 @@ def render_author_cards() -> str:
     return "\n".join(
         f"""
         <article class="author-card">
-          <a class="avatar avatar-{i}" href="{esc(author['link'])}" target="_blank" rel="noreferrer">{esc(author['initials'])}</a>
+          <a class="avatar" href="{esc(author['link'])}" target="_blank" rel="noreferrer">
+            <img src="{esc(author['photo'])}" alt="{esc(author['name'])} portrait" loading="lazy">
+          </a>
           <h3><a href="{esc(author['link'])}" target="_blank" rel="noreferrer">{esc(author['name'])}</a></h3>
           <p class="affiliation">{esc(author['affiliation'])}</p>
           <p>{esc(author['role'])}</p>
         </article>
         """
-        for i, author in enumerate(AUTHORS, start=1)
+        for author in AUTHORS
     )
 
 
 def render_schedule() -> str:
     return "\n".join(
         f"""
-        <div class="schedule-row">
+        <div class="schedule-row{' break-row' if topic == 'Break' else ''}">
           <time>{esc(time)}</time>
           <span>{esc(topic)}</span>
         </div>
@@ -197,6 +253,18 @@ def render_examples(slides: dict[int, dict]) -> str:
     return "\n".join(cards)
 
 
+def render_references() -> str:
+    return "\n".join(
+        f"""
+        <li>
+          <a href="{esc(url)}" target="_blank" rel="noreferrer"><strong>{esc(label)}</strong></a>
+          <span>{esc(title)}</span>
+        </li>
+        """
+        for label, title, url in REFERENCES
+    )
+
+
 def render_index(slides: dict[int, dict]) -> str:
     bibtex_json = json.dumps(BIBTEX)
     return f"""<!doctype html>
@@ -215,6 +283,7 @@ def render_index(slides: dict[int, dict]) -> str:
         <p class="venue">ACL 2026 Tutorial</p>
         <h1>The Data Frontier for Large Language Models</h1>
         <p class="subtitle">Selection, Synthesis, and Tools</p>
+        <p class="event-time">July 2, 2026, 9:00 AM-12:30 PM</p>
 
         <div class="authors">
           {render_author_cards()}
@@ -230,38 +299,52 @@ def render_index(slides: dict[int, dict]) -> str:
       <div class="container narrow">
         <h2>Abstract</h2>
         <p>
-          Modern LLM capability is increasingly shaped by data decisions: which examples to select, which missing behaviors to synthesize, and how to make those data recipes repeatable. This tutorial presents data selection, data synthesis, and open-source tooling as one connected lifecycle rather than as isolated preprocessing steps.
+          Modern LLM capability is increasingly shaped by data decisions: which examples to select, which missing behaviors to synthesize, how to control quality and diversity, and how to make the resulting recipes repeatable. As model architectures and training pipelines become more standardized, data has become a primary frontier for improving reasoning, instruction following, safety, multimodal understanding, and agent behavior.
         </p>
         <p>
-          The tutorial covers representative work on pretraining mixtures, curation, deduplication, data value, instruction and reasoning synthesis, preference data, multimodal and agent data, and reproducible infrastructure. The goal is to help attendees diagnose model failures as data problems and choose evidence-driven interventions.
+          This tutorial presents a practical data-centric lifecycle for large language models. It first introduces how pretraining mixtures, post-training data, evaluation data, and deployment feedback interact. It then studies advanced selection and curation methods, including web-scale filtering, deduplication, LLM-as-judge signals, data value estimation, and multimodal selection. The second half focuses on data synthesis, from self-instruct and explanation traces to preference data, multimodal reasoning data, GUI and web-agent data, and multi-agent generation pipelines.
+        </p>
+        <p>
+          The final part connects these methods to open-source infrastructure such as DataFlow, MinerU, OpenDataLab, and OpenDataArena. Attendees should leave with a concrete way to diagnose model failures as data problems, choose between selection and synthesis, and evaluate whether a data intervention actually changed model behavior.
         </p>
       </div>
     </section>
 
     <section class="section alt">
-      <div class="container two-col">
-        <div>
-          <h2>Schedule</h2>
-          <div class="schedule">
-            {render_schedule()}
-          </div>
-        </div>
-        <div>
-          <h2>Outline</h2>
-          <ol class="outline">
-            {render_outline()}
-          </ol>
+      <div class="container narrow">
+        <h2>Schedule</h2>
+        <p class="section-intro">July 2, 2026, 9:00 AM-12:30 PM, with a 30-minute break from 10:30 AM to 11:00 AM.</p>
+        <div class="schedule">
+          {render_schedule()}
         </div>
       </div>
     </section>
 
     <section class="section">
+      <div class="container narrow">
+        <h2>Outline</h2>
+        <ol class="outline">
+          {render_outline()}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section alt">
       <div class="container">
         <h2>Representative Examples</h2>
         <p class="section-intro">A few pages from the deck illustrate the main arc: lifecycle framing, selection, verified synthesis, agent data, tools, and the final decision matrix.</p>
         <div class="examples">
           {render_examples(slides)}
         </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>References</h2>
+        <ol class="references">
+          {render_references()}
+        </ol>
       </div>
     </section>
 

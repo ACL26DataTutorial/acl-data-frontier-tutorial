@@ -14,30 +14,37 @@
         <p class="venue">ACL 2026 Tutorial</p>
         <h1>The Data Frontier for Large Language Models</h1>
         <p class="subtitle">Selection, Synthesis, and Tools</p>
+        <p class="event-time">July 2, 2026, 9:00 AM-12:30 PM</p>
 
         <div class="authors">
           
         <article class="author-card">
-          <a class="avatar avatar-1" href="https://scholar.google.com/scholar?q=Lijun+Wu+OpenDataArena+CaCo+MMFineReason" target="_blank" rel="noreferrer">LW</a>
-          <h3><a href="https://scholar.google.com/scholar?q=Lijun+Wu+OpenDataArena+CaCo+MMFineReason" target="_blank" rel="noreferrer">Lijun Wu</a></h3>
-          <p class="affiliation">Tutorial presenter</p>
-          <p>Data value, reasoning data, and evaluation</p>
+          <a class="avatar" href="https://apeterswu.github.io/" target="_blank" rel="noreferrer">
+            <img src="assets/authors/lijun.webp" alt="Lijun Wu portrait" loading="lazy">
+          </a>
+          <h3><a href="https://apeterswu.github.io/" target="_blank" rel="noreferrer">Lijun Wu</a></h3>
+          <p class="affiliation">Shanghai AI Laboratory</p>
+          <p>Young Scientist; data-centric intelligence, post-training, and evaluation</p>
         </article>
         
 
         <article class="author-card">
-          <a class="avatar avatar-2" href="https://scholar.google.com/scholar?q=Wentao+Zhang+DataFlow" target="_blank" rel="noreferrer">WZ</a>
-          <h3><a href="https://scholar.google.com/scholar?q=Wentao+Zhang+DataFlow" target="_blank" rel="noreferrer">Wentao Zhang</a></h3>
-          <p class="affiliation">Tutorial presenter</p>
-          <p>Executable data workflows and DataFlow</p>
+          <a class="avatar" href="https://zwt233.github.io/" target="_blank" rel="noreferrer">
+            <img src="assets/authors/wentao.webp" alt="Wentao Zhang portrait" loading="lazy">
+          </a>
+          <h3><a href="https://zwt233.github.io/" target="_blank" rel="noreferrer">Wentao Zhang</a></h3>
+          <p class="affiliation">Peking University</p>
+          <p>Assistant Professor; data-centric AI systems and executable workflows</p>
         </article>
         
 
         <article class="author-card">
-          <a class="avatar avatar-3" href="https://scholar.google.com/scholar?q=Conghui+He+MinerU+OpenDataLab+OmniDocBench" target="_blank" rel="noreferrer">CH</a>
-          <h3><a href="https://scholar.google.com/scholar?q=Conghui+He+MinerU+OpenDataLab+OmniDocBench" target="_blank" rel="noreferrer">Conghui He</a></h3>
-          <p class="affiliation">Tutorial presenter</p>
-          <p>Document parsing, OpenDataLab, and multimodal data</p>
+          <a class="avatar" href="https://conghui.github.io/" target="_blank" rel="noreferrer">
+            <img src="assets/authors/conghui.webp" alt="Conghui He portrait" loading="lazy">
+          </a>
+          <h3><a href="https://conghui.github.io/" target="_blank" rel="noreferrer">Conghui He</a></h3>
+          <p class="affiliation">Shanghai AI Laboratory</p>
+          <p>Young Leading Scientist; open data, document intelligence, and infrastructure</p>
         </article>
         
         </div>
@@ -52,96 +59,101 @@
       <div class="container narrow">
         <h2>Abstract</h2>
         <p>
-          Modern LLM capability is increasingly shaped by data decisions: which examples to select, which missing behaviors to synthesize, and how to make those data recipes repeatable. This tutorial presents data selection, data synthesis, and open-source tooling as one connected lifecycle rather than as isolated preprocessing steps.
+          Modern LLM capability is increasingly shaped by data decisions: which examples to select, which missing behaviors to synthesize, how to control quality and diversity, and how to make the resulting recipes repeatable. As model architectures and training pipelines become more standardized, data has become a primary frontier for improving reasoning, instruction following, safety, multimodal understanding, and agent behavior.
         </p>
         <p>
-          The tutorial covers representative work on pretraining mixtures, curation, deduplication, data value, instruction and reasoning synthesis, preference data, multimodal and agent data, and reproducible infrastructure. The goal is to help attendees diagnose model failures as data problems and choose evidence-driven interventions.
+          This tutorial presents a practical data-centric lifecycle for large language models. It first introduces how pretraining mixtures, post-training data, evaluation data, and deployment feedback interact. It then studies advanced selection and curation methods, including web-scale filtering, deduplication, LLM-as-judge signals, data value estimation, and multimodal selection. The second half focuses on data synthesis, from self-instruct and explanation traces to preference data, multimodal reasoning data, GUI and web-agent data, and multi-agent generation pipelines.
+        </p>
+        <p>
+          The final part connects these methods to open-source infrastructure such as DataFlow, MinerU, OpenDataLab, and OpenDataArena. Attendees should leave with a concrete way to diagnose model failures as data problems, choose between selection and synthesis, and evaluate whether a data intervention actually changed model behavior.
         </p>
       </div>
     </section>
 
     <section class="section alt">
-      <div class="container two-col">
-        <div>
-          <h2>Schedule</h2>
-          <div class="schedule">
-            
+      <div class="container narrow">
+        <h2>Schedule</h2>
+        <p class="section-intro">July 2, 2026, 9:00 AM-12:30 PM, with a 30-minute break from 10:30 AM to 11:00 AM.</p>
+        <div class="schedule">
+          
         <div class="schedule-row">
-          <time>00:00-00:10</time>
-          <span>Opening and tutorial reading protocol</span>
-        </div>
-        
-
-        <div class="schedule-row">
-          <time>00:10-00:35</time>
-          <span>Part 1: data-centric view of LLM development</span>
+          <time>09:00-09:15</time>
+          <span>Opening: why LLM progress is increasingly data-centric</span>
         </div>
         
 
         <div class="schedule-row">
-          <time>00:35-01:35</time>
-          <span>Part 2: advanced data selection and curation</span>
+          <time>09:15-10:30</time>
+          <span>Part 1-2: data lifecycle, selection, curation, and multimodal data filtering</span>
+        </div>
+        
+
+        <div class="schedule-row break-row">
+          <time>10:30-11:00</time>
+          <span>Break</span>
         </div>
         
 
         <div class="schedule-row">
-          <time>01:35-02:35</time>
-          <span>Part 3: data synthesis for high-quality gaps</span>
+          <time>11:00-12:10</time>
+          <span>Part 3: data synthesis for instruction following, reasoning, multimodal tasks, and agents</span>
         </div>
         
 
         <div class="schedule-row">
-          <time>02:35-02:55</time>
-          <span>Part 4: tools, platforms, and reproducible data work</span>
+          <time>12:10-12:25</time>
+          <span>Part 4: open-source tools and platforms for reproducible data work</span>
         </div>
         
 
         <div class="schedule-row">
-          <time>02:55-03:00</time>
-          <span>Takeaways and Q&amp;A</span>
+          <time>12:25-12:30</time>
+          <span>Conclusion: data recipes, evidence, and Q&amp;A</span>
         </div>
         
-          </div>
-        </div>
-        <div>
-          <h2>Outline</h2>
-          <ol class="outline">
-            
-        <li>
-          <strong>Motivation</strong>
-          <span>Data is treated as a training signal, not just a corpus.</span>
-        </li>
-        
-
-        <li>
-          <strong>Selection</strong>
-          <span>Quality, deduplication, diversity, safety, and target relevance are measured as data interventions.</span>
-        </li>
-        
-
-        <li>
-          <strong>Synthesis</strong>
-          <span>Synthetic instruction, reasoning, multimodal, and agent data are useful only with validators.</span>
-        </li>
-        
-
-        <li>
-          <strong>Tools</strong>
-          <span>DataFlow, MinerU, OpenDataLab, and OpenDataArena make data recipes executable and inspectable.</span>
-        </li>
-        
-
-        <li>
-          <strong>Takeaways</strong>
-          <span>Choose the data method by first diagnosing the data problem.</span>
-        </li>
-        
-          </ol>
         </div>
       </div>
     </section>
 
     <section class="section">
+      <div class="container narrow">
+        <h2>Outline</h2>
+        <ol class="outline">
+          
+        <li>
+          <strong>Data-centric view</strong>
+          <span>How pretraining, post-training, evaluation, and deployment form a feedback loop around data.</span>
+        </li>
+        
+
+        <li>
+          <strong>Selection and curation</strong>
+          <span>How quality, deduplication, diversity, safety, data value, and target relevance are measured as interventions.</span>
+        </li>
+        
+
+        <li>
+          <strong>Data synthesis</strong>
+          <span>How synthetic instruction, reasoning, preference, multimodal, GUI, web, and agent data fill high-value gaps.</span>
+        </li>
+        
+
+        <li>
+          <strong>Tools and platforms</strong>
+          <span>How DataFlow, MinerU, OpenDataLab, and OpenDataArena make data recipes executable, inspectable, and reusable.</span>
+        </li>
+        
+
+        <li>
+          <strong>Tutorial takeaways</strong>
+          <span>How to diagnose a data problem, choose the right data operation, and look for evidence that model behavior changed.</span>
+        </li>
+        
+        </ol>
+      </div>
+    </section>
+
+    <section class="section alt">
       <div class="container">
         <h2>Representative Examples</h2>
         <p class="section-intro">A few pages from the deck illustrate the main arc: lifecycle framing, selection, verified synthesis, agent data, tools, and the final decision matrix.</p>
@@ -230,6 +242,146 @@
       </div>
     </section>
 
+    <section class="section">
+      <div class="container">
+        <h2>References</h2>
+        <ol class="references">
+          
+        <li>
+          <a href="https://arxiv.org/abs/2204.05862" target="_blank" rel="noreferrer"><strong>Bai et al., 2022</strong></a>
+          <span>Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback.</span>
+        </li>
+        
+
+        <li>
+          <a href="https://arxiv.org/abs/2405.10808" target="_blank" rel="noreferrer"><strong>Bayer et al., 2024</strong></a>
+          <span>ActiveLLM: Large Language Model-Based Active Learning for Textual Few-Shot Scenarios.</span>
+        </li>
+        
+
+        <li>
+          <a href="https://arxiv.org/abs/2307.08701" target="_blank" rel="noreferrer"><strong>Chen et al., 2023</strong></a>
+          <span>AlpaGasus: Training a Better Alpaca with Fewer Data.</span>
+        </li>
+        
+
+        <li>
+          <a href="https://arxiv.org/abs/2101.00027" target="_blank" rel="noreferrer"><strong>Gao et al., 2020</strong></a>
+          <span>The Pile: An 800GB Dataset of Diverse Text for Language Modeling.</span>
+        </li>
+        
+
+        <li>
+          <a href="https://arxiv.org/abs/2504.12322" target="_blank" rel="noreferrer"><strong>Gao et al., 2025</strong></a>
+          <span>A Strategic Coordination Framework of Small LLMs Matches Large LLMs in Data Synthesis.</span>
+        </li>
+        
+
+        <li>
+          <a href="https://arxiv.org/abs/2410.08020" target="_blank" rel="noreferrer"><strong>Hubotter et al., 2024</strong></a>
+          <span>Efficiently Learning at Test-Time: Active Fine-Tuning of LLMs.</span>
+        </li>
+        
+
+        <li>
+          <a href="https://arxiv.org/abs/2107.06499" target="_blank" rel="noreferrer"><strong>Lee et al., 2021</strong></a>
+          <span>Deduplicating Training Data Makes Language Models Better.</span>
+        </li>
+        
+
+        <li>
+          <a href="https://www.science.org/doi/10.1126/science.abq1158" target="_blank" rel="noreferrer"><strong>Li et al., 2022</strong></a>
+          <span>Competition-Level Code Generation with AlphaCode.</span>
+        </li>
+        
+
+        <li>
+          <a href="https://arxiv.org/abs/2312.15685" target="_blank" rel="noreferrer"><strong>Liu et al., 2023</strong></a>
+          <span>What Makes Good Data for Alignment? A Comprehensive Study of Automatic Data Selection in Instruction Tuning.</span>
+        </li>
+        
+
+        <li>
+          <a href="https://arxiv.org/abs/2407.03502" target="_blank" rel="noreferrer"><strong>Mitra et al., 2024</strong></a>
+          <span>AgentInstruct: Toward Generative Teaching with Agentic Flows.</span>
+        </li>
+        
+
+        <li>
+          <a href="https://arxiv.org/abs/2306.02707" target="_blank" rel="noreferrer"><strong>Mukherjee et al., 2023</strong></a>
+          <span>Orca: Progressive Learning from Complex Explanation Traces of GPT-4.</span>
+        </li>
+        
+
+        <li>
+          <a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noreferrer"><strong>Radford et al., 2021</strong></a>
+          <span>Learning Transferable Visual Models From Natural Language Supervision.</span>
+        </li>
+        
+
+        <li>
+          <a href="https://jmlr.org/papers/v21/20-074.html" target="_blank" rel="noreferrer"><strong>Raffel et al., 2020</strong></a>
+          <span>Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer.</span>
+        </li>
+        
+
+        <li>
+          <a href="https://arxiv.org/abs/2210.08402" target="_blank" rel="noreferrer"><strong>Schuhmann et al., 2022</strong></a>
+          <span>LAION-5B: An Open Large-Scale Dataset for Training Next Generation Image-Text Models.</span>
+        </li>
+        
+
+        <li>
+          <a href="https://arxiv.org/abs/2402.06619" target="_blank" rel="noreferrer"><strong>Singh et al., 2024</strong></a>
+          <span>Aya Dataset: An Open-Access Collection for Multilingual Instruction Tuning.</span>
+        </li>
+        
+
+        <li>
+          <a href="https://arxiv.org/abs/2307.09288" target="_blank" rel="noreferrer"><strong>Touvron et al., 2023</strong></a>
+          <span>Llama 2: Open Foundation and Fine-Tuned Chat Models.</span>
+        </li>
+        
+
+        <li>
+          <a href="https://arxiv.org/abs/2212.10560" target="_blank" rel="noreferrer"><strong>Wang et al., 2022</strong></a>
+          <span>Self-Instruct: Aligning Language Models with Self-Generated Instructions.</span>
+        </li>
+        
+
+        <li>
+          <a href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noreferrer"><strong>Wei et al., 2022</strong></a>
+          <span>Chain-of-Thought Prompting Elicits Reasoning in Large Language Models.</span>
+        </li>
+        
+
+        <li>
+          <a href="https://arxiv.org/abs/1911.00359" target="_blank" rel="noreferrer"><strong>Wenzek et al., 2019</strong></a>
+          <span>CCNet: Extracting High Quality Monolingual Datasets from Web Crawl Data.</span>
+        </li>
+        
+
+        <li>
+          <a href="https://arxiv.org/abs/2304.12244" target="_blank" rel="noreferrer"><strong>Xu et al., 2023</strong></a>
+          <span>WizardLM: Empowering Large Language Models to Follow Complex Instructions.</span>
+        </li>
+        
+
+        <li>
+          <a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noreferrer"><strong>Zheng et al., 2023</strong></a>
+          <span>Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.</span>
+        </li>
+        
+
+        <li>
+          <a href="https://arxiv.org/abs/2305.11206" target="_blank" rel="noreferrer"><strong>Zhou et al., 2023</strong></a>
+          <span>LIMA: Less Is More for Alignment.</span>
+        </li>
+        
+        </ol>
+      </div>
+    </section>
+
     <section class="section alt">
       <div class="container narrow">
         <h2>BibTeX</h2>
@@ -238,6 +390,8 @@
   author    = {Wu, Lijun and Zhang, Wentao and He, Conghui},
   booktitle = {Tutorial at the Annual Meeting of the Association for Computational Linguistics},
   year      = {2026},
+  month     = {July},
+  note      = {ACL 2026 Tutorial, July 2, 2026, 9:00 AM--12:30 PM},
   url       = {https://acl26datatutorial.github.io/acl-data-frontier-tutorial/}
 }</code></pre>
       </div>
@@ -252,7 +406,7 @@
   </footer>
 
   <script>
-    window.TUTORIAL_BIBTEX = "@inproceedings{wu2026datafrontier,\n  title     = {The Data Frontier for Large Language Models: Selection, Synthesis, and Tools},\n  author    = {Wu, Lijun and Zhang, Wentao and He, Conghui},\n  booktitle = {Tutorial at the Annual Meeting of the Association for Computational Linguistics},\n  year      = {2026},\n  url       = {https://acl26datatutorial.github.io/acl-data-frontier-tutorial/}\n}";
+    window.TUTORIAL_BIBTEX = "@inproceedings{wu2026datafrontier,\n  title     = {The Data Frontier for Large Language Models: Selection, Synthesis, and Tools},\n  author    = {Wu, Lijun and Zhang, Wentao and He, Conghui},\n  booktitle = {Tutorial at the Annual Meeting of the Association for Computational Linguistics},\n  year      = {2026},\n  month     = {July},\n  note      = {ACL 2026 Tutorial, July 2, 2026, 9:00 AM--12:30 PM},\n  url       = {https://acl26datatutorial.github.io/acl-data-frontier-tutorial/}\n}";
   </script>
 </body>
 </html>
