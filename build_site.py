@@ -26,7 +26,7 @@ AUTHORS = [
         "role": "Young Scientist; data-centric intelligence, post-training, and evaluation",
         "affiliation": "Shanghai AI Laboratory",
         "link": "https://apeterswu.github.io/",
-        "photo": "assets/authors/lijun.webp",
+        "photo": "assets/authors/lijun.png",
         "initials": "LW",
     },
     {
@@ -34,7 +34,7 @@ AUTHORS = [
         "role": "Assistant Professor; data-centric AI systems and executable workflows",
         "affiliation": "Peking University",
         "link": "https://zwt233.github.io/",
-        "photo": "assets/authors/wentao.webp",
+        "photo": "assets/authors/wentao.png",
         "initials": "WZ",
     },
     {
@@ -42,7 +42,7 @@ AUTHORS = [
         "role": "Young Leading Scientist; open data, document intelligence, and infrastructure",
         "affiliation": "Shanghai AI Laboratory",
         "link": "https://conghui.github.io/",
-        "photo": "assets/authors/conghui.webp",
+        "photo": "assets/authors/conghui.png",
         "initials": "CH",
     },
 ]
@@ -144,23 +144,31 @@ def make_example_image(src: Path, dst: Path) -> None:
         im.save(dst, "WEBP", quality=78, method=6)
 
 
-def make_author_image(src: Path, dst: Path) -> None:
+def make_author_image(sources: list[Path], dst: Path) -> None:
     try:
-        from PIL import Image
+        from PIL import Image, ImageDraw
     except Exception as exc:  # pragma: no cover
         raise SystemExit("Pillow is required: python3 -m pip install Pillow") from exc
 
-    if not src.exists():
+    src = next((path for path in sources if path.exists() and path != dst), None)
+    if src is None:
         return
     dst.parent.mkdir(parents=True, exist_ok=True)
     with Image.open(src) as im:
-        im = im.convert("RGB")
+        im = im.convert("RGBA")
         side = min(im.size)
         left = (im.width - side) // 2
         top = (im.height - side) // 2
         im = im.crop((left, top, left + side, top + side))
         im = im.resize((320, 320))
-        im.save(dst, "WEBP", quality=86, method=6)
+
+        mask = Image.new("L", im.size, 0)
+        draw = ImageDraw.Draw(mask)
+        draw.ellipse((0, 0, im.width - 1, im.height - 1), fill=255)
+
+        rounded = Image.new("RGBA", im.size, (255, 255, 255, 0))
+        rounded.paste(im, (0, 0), mask)
+        rounded.save(dst, "PNG", optimize=True)
 
 
 def build_assets(slides: dict[int, dict]) -> None:
@@ -184,9 +192,9 @@ def build_assets(slides: dict[int, dict]) -> None:
         if stale.exists():
             stale.unlink()
 
-    make_author_image(AUTHOR_IMAGES / "lijun_source.png", AUTHOR_IMAGES / "lijun.webp")
-    make_author_image(AUTHOR_IMAGES / "wentao_source.jpg", AUTHOR_IMAGES / "wentao.webp")
-    make_author_image(AUTHOR_IMAGES / "conghui_source.jpg", AUTHOR_IMAGES / "conghui.webp")
+    make_author_image([AUTHOR_IMAGES / "lijun_source.png", AUTHOR_IMAGES / "lijun.webp"], AUTHOR_IMAGES / "lijun.png")
+    make_author_image([AUTHOR_IMAGES / "wentao_source.jpg", AUTHOR_IMAGES / "wentao.webp"], AUTHOR_IMAGES / "wentao.png")
+    make_author_image([AUTHOR_IMAGES / "conghui_source.jpg", AUTHOR_IMAGES / "conghui.webp"], AUTHOR_IMAGES / "conghui.png")
 
 
 def esc(text: str) -> str:
