@@ -27,6 +27,7 @@ SECTION_RANGES = [
 ]
 
 FEATURED_SLIDES = [1, 3, 10, 24, 37, 57, 71, 91, 95, 114, 124, 130, 139]
+PPTX_URL = "https://github.com/ACL26DataTutorial/acl-data-frontier-tutorial/releases/download/v1.0/codex_ppt_acl26_tutorial.pptx"
 
 
 def parse_outline() -> list[dict]:
@@ -224,9 +225,9 @@ def render_index(slides: list[dict], speech: dict[int, str]) -> str:
       <div class="material-list">
         <a href="assets/speech.md"><strong>Speaker script</strong><span>Full read-aloud notes for 142 slides.</span></a>
         <a href="assets/outline.md"><strong>Detailed outline</strong><span>Slide-by-slide structure and visual intent.</span></a>
-        <a href="https://github.com/new" rel="noreferrer"><strong>Publish on GitHub Pages</strong><span>Create a repo, push this folder, and enable Pages from the main branch.</span></a>
+        <a href="{PPTX_URL}" rel="noreferrer"><strong>Download PPTX</strong><span>Full 142-slide deck with speaker notes, hosted as a GitHub Release asset.</span></a>
       </div>
-      <p class="note">The full PPTX is 183 MB, above GitHub's normal 100 MB file limit. Host it through GitHub Releases, Git LFS, or an external download link, then add that link here.</p>
+      <p class="note">The full PPTX is about 183 MB and is hosted as a GitHub Release asset to avoid GitHub's normal 100 MB repository file limit.</p>
     </section>
   </main>
 
