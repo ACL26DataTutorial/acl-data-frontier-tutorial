@@ -11,29 +11,79 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 DECK = Path("/Users/apeters/Documents/acl26_tutorial_deck/codex_ppt_acl26_tutorial")
 OUTLINE = DECK / "outline.md"
-SPEECH = DECK / "speech.md"
 IMAGES = DECK / "origin_image"
 ASSETS = ROOT / "assets"
-THUMBS = ASSETS / "slides"
+EXAMPLES = ASSETS / "examples"
 
+PPTX_URL = "https://github.com/ACL26DataTutorial/acl-data-frontier-tutorial/releases/download/v1.0/codex_ppt_acl26_tutorial.pptx"
+REPO_URL = "https://github.com/ACL26DataTutorial/acl-data-frontier-tutorial"
+PAGES_URL = "https://acl26datatutorial.github.io/acl-data-frontier-tutorial/"
 
-SECTION_RANGES = [
-    ("Opening", 1, 5, "Frame the tutorial and establish the data-lifecycle reading protocol."),
-    ("Part 1 · Data-Centric View", 6, 22, "Why data choices act as model-building interventions."),
-    ("Part 2 · Selection & Curation", 23, 70, "How to choose, filter, deduplicate, balance, and evaluate valuable data."),
-    ("Part 3 · Data Synthesis", 71, 118, "How to create missing data with generators, verifiers, and feedback loops."),
-    ("Part 4 · Tools & Platforms", 119, 136, "How to make data recipes executable, inspectable, and reproducible."),
-    ("Conclusion & Q&A", 137, 142, "Takeaways, decision matrix, reading map, and discussion."),
+AUTHORS = [
+    {
+        "name": "Lijun Wu",
+        "role": "Data value, reasoning data, and evaluation",
+        "affiliation": "Tutorial presenter",
+        "link": "https://scholar.google.com/scholar?q=Lijun+Wu+OpenDataArena+CaCo+MMFineReason",
+        "initials": "LW",
+    },
+    {
+        "name": "Wentao Zhang",
+        "role": "Executable data workflows and DataFlow",
+        "affiliation": "Tutorial presenter",
+        "link": "https://scholar.google.com/scholar?q=Wentao+Zhang+DataFlow",
+        "initials": "WZ",
+    },
+    {
+        "name": "Conghui He",
+        "role": "Document parsing, OpenDataLab, and multimodal data",
+        "affiliation": "Tutorial presenter",
+        "link": "https://scholar.google.com/scholar?q=Conghui+He+MinerU+OpenDataLab+OmniDocBench",
+        "initials": "CH",
+    },
 ]
 
-FEATURED_SLIDES = [1, 3, 10, 24, 37, 57, 71, 91, 95, 114, 124, 130, 139]
-PPTX_URL = "https://github.com/ACL26DataTutorial/acl-data-frontier-tutorial/releases/download/v1.0/codex_ppt_acl26_tutorial.pptx"
+SCHEDULE = [
+    ("00:00-00:10", "Opening and tutorial reading protocol"),
+    ("00:10-00:35", "Part 1: data-centric view of LLM development"),
+    ("00:35-01:35", "Part 2: advanced data selection and curation"),
+    ("01:35-02:35", "Part 3: data synthesis for high-quality gaps"),
+    ("02:35-02:55", "Part 4: tools, platforms, and reproducible data work"),
+    ("02:55-03:00", "Takeaways and Q&A"),
+]
+
+OUTLINE_SECTIONS = [
+    ("Motivation", "Data is treated as a training signal, not just a corpus."),
+    ("Selection", "Quality, deduplication, diversity, safety, and target relevance are measured as data interventions."),
+    ("Synthesis", "Synthetic instruction, reasoning, multimodal, and agent data are useful only with validators."),
+    ("Tools", "DataFlow, MinerU, OpenDataLab, and OpenDataArena make data recipes executable and inspectable."),
+    ("Takeaways", "Choose the data method by first diagnosing the data problem."),
+]
+
+EXAMPLE_SLIDES = [
+    10,
+    37,
+    91,
+    95,
+    114,
+    124,
+    130,
+    139,
+]
+
+BIBTEX = """@inproceedings{wu2026datafrontier,
+  title     = {The Data Frontier for Large Language Models: Selection, Synthesis, and Tools},
+  author    = {Wu, Lijun and Zhang, Wentao and He, Conghui},
+  booktitle = {Tutorial at the Annual Meeting of the Association for Computational Linguistics},
+  year      = {2026},
+  url       = {https://acl26datatutorial.github.io/acl-data-frontier-tutorial/}
+}"""
 
 
-def parse_outline() -> list[dict]:
+def parse_outline() -> dict[int, dict]:
     text = OUTLINE.read_text(encoding="utf-8")
     pattern = re.compile(r"^## Slide (\d+): (.*?)\n(.*?)(?=\n## Slide \d+:|\Z)", re.S | re.M)
-    slides = []
+    slides = {}
     for match in pattern.finditer(text):
         n = int(match.group(1))
         title = match.group(2).strip()
@@ -46,207 +96,193 @@ def parse_outline() -> list[dict]:
                 for line in points_match.group(1).splitlines()
                 if line.strip().startswith("-")
             ]
-        slides.append({"n": n, "title": title, "points": points[:3]})
+        slides[n] = {"n": n, "title": title, "points": points[:3]}
     return slides
 
 
-def parse_speech() -> dict[int, str]:
-    text = SPEECH.read_text(encoding="utf-8")
-    pattern = re.compile(r"^## Slide (\d+): .*?\n\n(.*?)(?=\n## Slide \d+:|\Z)", re.S | re.M)
-    result = {}
-    for match in pattern.finditer(text):
-        paras = [p.strip() for p in match.group(2).strip().split("\n\n") if p.strip()]
-        result[int(match.group(1))] = "\n\n".join(paras)
-    return result
-
-
-def section_for_slide(n: int) -> str:
-    for name, start, end, _ in SECTION_RANGES:
-        if start <= n <= end:
-            return name
-    return "Deck"
-
-
-def make_thumb(src: Path, dst: Path) -> None:
+def make_example_image(src: Path, dst: Path) -> None:
     try:
         from PIL import Image
-    except Exception as exc:  # pragma: no cover - runtime dependency check
-        raise SystemExit("Pillow is required to build thumbnails: python3 -m pip install Pillow") from exc
+    except Exception as exc:  # pragma: no cover
+        raise SystemExit("Pillow is required: python3 -m pip install Pillow") from exc
 
     dst.parent.mkdir(parents=True, exist_ok=True)
     with Image.open(src) as im:
         im = im.convert("RGB")
-        im.thumbnail((960, 540))
-        im.save(dst, "WEBP", quality=72, method=6)
+        im.thumbnail((1120, 630))
+        im.save(dst, "WEBP", quality=78, method=6)
 
 
-def build_assets(slides: list[dict]) -> None:
-    THUMBS.mkdir(parents=True, exist_ok=True)
-    for slide in slides:
-        n = slide["n"]
+def build_assets(slides: dict[int, dict]) -> None:
+    if EXAMPLES.exists():
+        shutil.rmtree(EXAMPLES)
+    EXAMPLES.mkdir(parents=True, exist_ok=True)
+
+    for n in EXAMPLE_SLIDES:
         src = IMAGES / f"slide_{n:02d}.png"
         if not src.exists():
             src = IMAGES / f"slide_{n}.png"
-        dst = THUMBS / f"slide_{n:03d}.webp"
-        if src.exists():
-            make_thumb(src, dst)
+        if not src.exists():
+            raise SystemExit(f"Missing slide image: {n}")
+        make_example_image(src, EXAMPLES / f"slide_{n:03d}.webp")
 
-    shutil.copyfile(SPEECH, ASSETS / "speech.md")
-    shutil.copyfile(OUTLINE, ASSETS / "outline.md")
+    # Remove older full-gallery artifacts if the previous site generated them.
+    old_slides = ASSETS / "slides"
+    if old_slides.exists():
+        shutil.rmtree(old_slides)
+    for stale in [ASSETS / "speech.md", ASSETS / "outline.md"]:
+        if stale.exists():
+            stale.unlink()
 
 
-def render_points(points: list[str]) -> str:
-    if not points:
-        return ""
-    return "<ul>" + "".join(f"<li>{html.escape(p)}</li>" for p in points) + "</ul>"
+def esc(text: str) -> str:
+    return html.escape(text, quote=True)
 
 
-def render_index(slides: list[dict], speech: dict[int, str]) -> str:
-    slides_json = json.dumps(
-        [
-            {
-                "n": s["n"],
-                "title": s["title"],
-                "section": section_for_slide(s["n"]),
-                "points": s["points"],
-                "image": f"assets/slides/slide_{s['n']:03d}.webp",
-                "script": speech.get(s["n"], ""),
-            }
-            for s in slides
-        ],
-        ensure_ascii=False,
-    )
-    featured = [s for s in slides if s["n"] in FEATURED_SLIDES]
-    section_cards = "\n".join(
+def render_author_cards() -> str:
+    return "\n".join(
         f"""
-        <article class="section-card">
-          <div class="section-meta">{start:03d}-{end:03d}</div>
-          <h3>{html.escape(name)}</h3>
-          <p>{html.escape(desc)}</p>
+        <article class="author-card">
+          <a class="avatar avatar-{i}" href="{esc(author['link'])}" target="_blank" rel="noreferrer">{esc(author['initials'])}</a>
+          <h3><a href="{esc(author['link'])}" target="_blank" rel="noreferrer">{esc(author['name'])}</a></h3>
+          <p class="affiliation">{esc(author['affiliation'])}</p>
+          <p>{esc(author['role'])}</p>
         </article>
         """
-        for name, start, end, desc in SECTION_RANGES
+        for i, author in enumerate(AUTHORS, start=1)
     )
-    featured_cards = "\n".join(
+
+
+def render_schedule() -> str:
+    return "\n".join(
         f"""
-        <article class="slide-card">
-          <a href="#slide-{s['n']}" aria-label="Open slide {s['n']}">
-            <img src="assets/slides/slide_{s['n']:03d}.webp" alt="Slide {s['n']}: {html.escape(s['title'])}" loading="lazy">
-          </a>
-          <div class="slide-card-body">
-            <span>Slide {s['n']:03d}</span>
-            <h3>{html.escape(s['title'])}</h3>
-            {render_points(s['points'][:2])}
-          </div>
-        </article>
+        <div class="schedule-row">
+          <time>{esc(time)}</time>
+          <span>{esc(topic)}</span>
+        </div>
         """
-        for s in featured
+        for time, topic in SCHEDULE
     )
+
+
+def render_outline() -> str:
+    return "\n".join(
+        f"""
+        <li>
+          <strong>{esc(title)}</strong>
+          <span>{esc(desc)}</span>
+        </li>
+        """
+        for title, desc in OUTLINE_SECTIONS
+    )
+
+
+def render_examples(slides: dict[int, dict]) -> str:
+    cards = []
+    for n in EXAMPLE_SLIDES:
+        slide = slides[n]
+        points = "".join(f"<li>{esc(p)}</li>" for p in slide["points"][:2])
+        cards.append(
+            f"""
+            <article class="example-card">
+              <img src="assets/examples/slide_{n:03d}.webp" alt="Slide {n}: {esc(slide['title'])}" loading="lazy">
+              <div>
+                <p class="slide-label">Example slide {n}</p>
+                <h3>{esc(slide['title'])}</h3>
+                <ul>{points}</ul>
+              </div>
+            </article>
+            """
+        )
+    return "\n".join(cards)
+
+
+def render_index(slides: dict[int, dict]) -> str:
+    bibtex_json = json.dumps(BIBTEX)
     return f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Data Frontier for LLMs · ACL Tutorial</title>
-  <meta name="description" content="ACL tutorial website for The Data Frontier for Large Language Models: Selection, Synthesis, and Tools.">
+  <meta name="description" content="ACL tutorial: The Data Frontier for Large Language Models.">
+  <title>The Data Frontier for Large Language Models</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#top">Data Frontier</a>
-    <nav aria-label="Primary">
-      <a href="#roadmap">Roadmap</a>
-      <a href="#featured">Featured</a>
-      <a href="#slides">Slides</a>
-      <a href="#materials">Materials</a>
-    </nav>
-  </header>
-
-  <main id="top">
+  <main>
     <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">ACL Tutorial · 3 hours · 142 slides</p>
+      <div class="container hero-inner">
+        <p class="venue">ACL 2026 Tutorial</p>
         <h1>The Data Frontier for Large Language Models</h1>
-        <p class="dek">Selection, synthesis, and tools as one data-centric stack for building, evaluating, and improving LLMs.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#slides">Browse slides</a>
-          <a class="button" href="assets/speech.md">Read speaker script</a>
+        <p class="subtitle">Selection, Synthesis, and Tools</p>
+
+        <div class="authors">
+          {render_author_cards()}
+        </div>
+
+        <div class="buttons">
+          <a class="button primary" href="{PPTX_URL}">Download Slides</a>
         </div>
       </div>
-      <div class="hero-preview" aria-label="Slide preview">
-        <img src="assets/slides/slide_001.webp" alt="Title slide preview">
-        <img src="assets/slides/slide_124.webp" alt="DataFlow slide preview">
-        <img src="assets/slides/slide_139.webp" alt="Decision matrix slide preview">
+    </section>
+
+    <section class="section">
+      <div class="container narrow">
+        <h2>Abstract</h2>
+        <p>
+          Modern LLM capability is increasingly shaped by data decisions: which examples to select, which missing behaviors to synthesize, and how to make those data recipes repeatable. This tutorial presents data selection, data synthesis, and open-source tooling as one connected lifecycle rather than as isolated preprocessing steps.
+        </p>
+        <p>
+          The tutorial covers representative work on pretraining mixtures, curation, deduplication, data value, instruction and reasoning synthesis, preference data, multimodal and agent data, and reproducible infrastructure. The goal is to help attendees diagnose model failures as data problems and choose evidence-driven interventions.
+        </p>
       </div>
     </section>
 
-    <section class="metrics" aria-label="Tutorial facts">
-      <div><strong>142</strong><span>slides</span></div>
-      <div><strong>5</strong><span>parts</span></div>
-      <div><strong>3</strong><span>hours</span></div>
-      <div><strong>1</strong><span>data lifecycle</span></div>
-    </section>
-
-    <section id="roadmap" class="band">
-      <div class="section-heading">
-        <p class="eyebrow">Roadmap</p>
-        <h2>From data decisions to reproducible pipelines</h2>
-      </div>
-      <div class="section-grid">{section_cards}</div>
-    </section>
-
-    <section id="featured" class="band">
-      <div class="section-heading">
-        <p class="eyebrow">Representative slides</p>
-        <h2>Key points in the tutorial arc</h2>
-      </div>
-      <div class="featured-grid">{featured_cards}</div>
-    </section>
-
-    <section id="slides" class="band">
-      <div class="section-heading split">
+    <section class="section alt">
+      <div class="container two-col">
         <div>
-          <p class="eyebrow">Full gallery</p>
-          <h2>Browse all 142 slides</h2>
+          <h2>Schedule</h2>
+          <div class="schedule">
+            {render_schedule()}
+          </div>
         </div>
-        <label class="search">
-          <span>Search</span>
-          <input id="slide-search" type="search" placeholder="DataFlow, CaCo, agent, selection...">
-        </label>
+        <div>
+          <h2>Outline</h2>
+          <ol class="outline">
+            {render_outline()}
+          </ol>
+        </div>
       </div>
-      <div id="slide-gallery" class="gallery"></div>
     </section>
 
-    <section id="materials" class="band materials">
-      <div class="section-heading">
-        <p class="eyebrow">Materials</p>
-        <h2>Reusable tutorial assets</h2>
+    <section class="section">
+      <div class="container">
+        <h2>Representative Examples</h2>
+        <p class="section-intro">A few pages from the deck illustrate the main arc: lifecycle framing, selection, verified synthesis, agent data, tools, and the final decision matrix.</p>
+        <div class="examples">
+          {render_examples(slides)}
+        </div>
       </div>
-      <div class="material-list">
-        <a href="assets/speech.md"><strong>Speaker script</strong><span>Full read-aloud notes for 142 slides.</span></a>
-        <a href="assets/outline.md"><strong>Detailed outline</strong><span>Slide-by-slide structure and visual intent.</span></a>
-        <a href="{PPTX_URL}" rel="noreferrer"><strong>Download PPTX</strong><span>Full 142-slide deck with speaker notes, hosted as a GitHub Release asset.</span></a>
+    </section>
+
+    <section class="section alt">
+      <div class="container narrow">
+        <h2>BibTeX</h2>
+        <pre><code>{esc(BIBTEX)}</code></pre>
       </div>
-      <p class="note">The full PPTX is about 183 MB and is hosted as a GitHub Release asset to avoid GitHub's normal 100 MB repository file limit.</p>
     </section>
   </main>
 
-  <dialog id="slide-dialog">
-    <button id="dialog-close" class="dialog-close" aria-label="Close">×</button>
-    <img id="dialog-image" alt="">
-    <div class="dialog-copy">
-      <p id="dialog-section" class="eyebrow"></p>
-      <h2 id="dialog-title"></h2>
-      <div id="dialog-points"></div>
-      <details>
-        <summary>Speaker script</summary>
-        <p id="dialog-script"></p>
-      </details>
+  <footer>
+    <div class="container">
+      <span>ACL 2026 Tutorial</span>
+      <a href="{PAGES_URL}">Website</a>
     </div>
-  </dialog>
+  </footer>
 
-  <script>window.SLIDES = {slides_json};</script>
-  <script src="script.js"></script>
+  <script>
+    window.TUTORIAL_BIBTEX = {bibtex_json};
+  </script>
 </body>
 </html>
 """
@@ -254,13 +290,12 @@ def render_index(slides: list[dict], speech: dict[int, str]) -> str:
 
 def main() -> None:
     slides = parse_outline()
-    speech = parse_speech()
     if len(slides) != 142:
         raise SystemExit(f"Expected 142 slides, found {len(slides)}")
     ASSETS.mkdir(exist_ok=True)
     build_assets(slides)
-    (ROOT / "index.html").write_text(render_index(slides, speech), encoding="utf-8")
-    print(f"Built site with {len(slides)} slides at {ROOT}")
+    (ROOT / "index.html").write_text(render_index(slides), encoding="utf-8")
+    print(f"Built simplified site with {len(EXAMPLE_SLIDES)} example slides at {ROOT}")
 
 
 if __name__ == "__main__":
