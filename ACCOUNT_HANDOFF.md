@@ -45,7 +45,7 @@ https://<github-user>.github.io/acl-data-frontier-tutorial/
 From this folder:
 
 ```bash
-cd /Users/apeters/Downloads/acl-data-frontier-pages
+cd /Users/apeters/Documents/acl26_tutorial_deck/acl-data-frontier-pages
 ./scripts/publish_to_github.sh <github-user> acl-data-frontier-tutorial
 ```
 
@@ -66,29 +66,23 @@ Use this if the command line is inconvenient:
 5. Go to `Settings -> Pages`.
 6. Select `Deploy from a branch`, branch `main`, folder `/ root`.
 
-For web upload, use the prepared zip if preferred:
-
-```text
-/Users/apeters/Downloads/acl-data-frontier-pages-ready.zip
-```
-
-Unzip it first, then upload the extracted contents.
+For web upload, upload the contents of `/Users/apeters/Documents/acl26_tutorial_deck/acl-data-frontier-pages`.
 
 ## Full PPTX
 
-Do not commit the full PPTX directly to the repository. It is about 183 MB and exceeds GitHub's normal 100 MB file limit.
+The PPTX is uploaded as a GitHub Release asset and linked from the website.
 
 After the repository exists and `gh auth login` is complete:
 
 ```bash
-cd /Users/apeters/Downloads/acl-data-frontier-pages
+cd /Users/apeters/Documents/acl26_tutorial_deck/acl-data-frontier-pages
 ./scripts/upload_pptx_release.sh
 ```
 
 Local PPTX:
 
 ```text
-/Users/apeters/Documents/acl26_tutorial_deck/codex_ppt_acl26_tutorial/codex_ppt_acl26_tutorial.pptx
+/Users/apeters/Documents/acl26_tutorial_deck/claude-gen/ACL2026_Tutorial_Data_Frontier_for_LLMs.pptx
 ```
 
 ## Verification After Publishing
@@ -96,9 +90,7 @@ Local PPTX:
 Check:
 
 - Homepage opens.
-- Slide gallery shows 142 slides.
-- Search works for `DataFlow`, `CaCo`, `MinerU`, and `agent`.
-- `assets/speech.md` opens.
-- `assets/outline.md` opens.
-- Release asset downloads the PPTX, if uploaded.
-
+- Author portraits render.
+- Download Slides points to the `ACL2026_Tutorial_Data_Frontier_for_LLMs.pptx` release asset.
+- Representative Examples show selected pages from the current 122-slide deck.
+- References and BibTeX render near the bottom.

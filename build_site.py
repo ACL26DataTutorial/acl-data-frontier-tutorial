@@ -7,16 +7,18 @@ import re
 import shutil
 from pathlib import Path
 
+from pptx import Presentation
+
 
 ROOT = Path(__file__).resolve().parent
-DECK = Path("/Users/apeters/Documents/acl26_tutorial_deck/codex_ppt_acl26_tutorial")
-OUTLINE = DECK / "outline.md"
-IMAGES = DECK / "origin_image"
+DECK = Path("/Users/apeters/Documents/acl26_tutorial_deck/claude-gen")
+PPTX = DECK / "ACL2026_Tutorial_Data_Frontier_for_LLMs.pptx"
 ASSETS = ROOT / "assets"
 EXAMPLES = ASSETS / "examples"
+EXAMPLE_SOURCES = ASSETS / "example_sources"
 AUTHOR_IMAGES = ASSETS / "authors"
 
-PPTX_URL = "https://github.com/ACL26DataTutorial/acl-data-frontier-tutorial/releases/download/v1.0/codex_ppt_acl26_tutorial.pptx"
+PPTX_URL = "https://github.com/ACL26DataTutorial/acl-data-frontier-tutorial/releases/download/v1.0/ACL2026_Tutorial_Data_Frontier_for_LLMs.pptx"
 REPO_URL = "https://github.com/ACL26DataTutorial/acl-data-frontier-tutorial"
 PAGES_URL = "https://acl26datatutorial.github.io/acl-data-frontier-tutorial/"
 
@@ -90,14 +92,14 @@ REFERENCES = [
 ]
 
 EXAMPLE_SLIDES = [
-    10,
-    37,
-    91,
-    95,
-    114,
-    124,
-    130,
-    139,
+    11,
+    24,
+    38,
+    45,
+    69,
+    70,
+    84,
+    103,
 ]
 
 BIBTEX = """@inproceedings{wu2026datafrontier,
@@ -111,22 +113,33 @@ BIBTEX = """@inproceedings{wu2026datafrontier,
 }"""
 
 
-def parse_outline() -> dict[int, dict]:
-    text = OUTLINE.read_text(encoding="utf-8")
-    pattern = re.compile(r"^## Slide (\d+): (.*?)\n(.*?)(?=\n## Slide \d+:|\Z)", re.S | re.M)
+def parse_deck() -> dict[int, dict]:
+    prs = Presentation(PPTX)
     slides = {}
-    for match in pattern.finditer(text):
-        n = int(match.group(1))
-        title = match.group(2).strip()
-        body = match.group(3)
-        points_match = re.search(r"- Key points:\n(.*?)(?=\n- [A-Z][^:\n]+:|\Z)", body, re.S)
+    for n, slide in enumerate(prs.slides, start=1):
+        text_blocks = []
+        for shape in slide.shapes:
+            if hasattr(shape, "text"):
+                text = "\n".join(line.strip() for line in shape.text.splitlines() if line.strip())
+                if text:
+                    text_blocks.append(text)
+
+        title = text_blocks[0] if text_blocks else f"Slide {n}"
+        if title.strip().isdigit() and len(text_blocks) > 1:
+            title = text_blocks[1]
+        title = " ".join(title.split())
+
         points = []
-        if points_match:
-            points = [
-                re.sub(r"^\s*-\s*", "", line).strip()
-                for line in points_match.group(1).splitlines()
-                if line.strip().startswith("-")
-            ]
+        for block in text_blocks[1:]:
+            for line in block.splitlines():
+                line = re.sub(r"^[•\\-\\d\\.\\)\\s]+", "", line).strip()
+                if len(line) >= 18 and line.lower() != title.lower():
+                    points.append(line)
+                if len(points) == 3:
+                    break
+            if len(points) == 3:
+                break
+
         slides[n] = {"n": n, "title": title, "points": points[:3]}
     return slides
 
@@ -177,9 +190,7 @@ def build_assets(slides: dict[int, dict]) -> None:
     EXAMPLES.mkdir(parents=True, exist_ok=True)
 
     for n in EXAMPLE_SLIDES:
-        src = IMAGES / f"slide_{n:02d}.png"
-        if not src.exists():
-            src = IMAGES / f"slide_{n}.png"
+        src = EXAMPLE_SOURCES / f"slide_{n:03d}.png"
         if not src.exists():
             raise SystemExit(f"Missing slide image: {n}")
         make_example_image(src, EXAMPLES / f"slide_{n:03d}.webp")
@@ -340,7 +351,7 @@ def render_index(slides: dict[int, dict]) -> str:
     <section class="section alt">
       <div class="container">
         <h2>Representative Examples</h2>
-        <p class="section-intro">A few pages from the deck illustrate the main arc: lifecycle framing, selection, verified synthesis, agent data, tools, and the final decision matrix.</p>
+        <p class="section-intro">A few pages from the current deck illustrate the main arc: lifecycle framing, selection, multimodal data, our synthesis work, dataset-value benchmarking, and open-source tools.</p>
         <div class="examples">
           {render_examples(slides)}
         </div>
@@ -380,9 +391,9 @@ def render_index(slides: dict[int, dict]) -> str:
 
 
 def main() -> None:
-    slides = parse_outline()
-    if len(slides) != 142:
-        raise SystemExit(f"Expected 142 slides, found {len(slides)}")
+    slides = parse_deck()
+    if len(slides) != 122:
+        raise SystemExit(f"Expected 122 slides, found {len(slides)}")
     ASSETS.mkdir(exist_ok=True)
     build_assets(slides)
     (ROOT / "index.html").write_text(render_index(slides), encoding="utf-8")

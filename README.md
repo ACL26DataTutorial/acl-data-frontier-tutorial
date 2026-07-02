@@ -7,10 +7,10 @@ Static GitHub Pages site for the ACL tutorial deck:
 ## Contents
 
 - `index.html`: GitHub Pages entry point.
-- `style.css`, `script.js`: static frontend.
-- `assets/slides/`: compressed WebP previews for all 142 slides.
-- `assets/speech.md`: full read-aloud speaker script.
-- `assets/outline.md`: detailed slide outline.
+- `style.css`: static frontend styling.
+- `assets/authors/`: local circular author portraits.
+- `assets/example_sources/`: selected slide PNG exports from the current deck.
+- `assets/examples/`: compressed WebP previews used by the website.
 - `build_site.py`: rebuilds the site from the local tutorial deck folder.
 
 ## Rebuild
@@ -18,7 +18,7 @@ Static GitHub Pages site for the ACL tutorial deck:
 The source deck is expected at:
 
 ```text
-/Users/apeters/Documents/acl26_tutorial_deck/codex_ppt_acl26_tutorial
+/Users/apeters/Documents/acl26_tutorial_deck/claude-gen/ACL2026_Tutorial_Data_Frontier_for_LLMs.pptx
 ```
 
 Run:
@@ -74,16 +74,18 @@ https://<YOUR_USER>.github.io/acl-data-frontier-tutorial/
 
 ## Full PPTX
 
-The final PPTX is about 183 MB, which exceeds GitHub's normal 100 MB single-file limit. Recommended options:
+The current PPTX is uploaded to GitHub Releases and linked from the website.
 
-- Upload the PPTX to a GitHub Release and link it from the site.
-- Use Git LFS if the repository owner accepts that setup.
-- Host the PPTX on institutional storage or cloud drive and replace the placeholder materials link.
+Release asset:
+
+```text
+https://github.com/ACL26DataTutorial/acl-data-frontier-tutorial/releases/download/v1.0/ACL2026_Tutorial_Data_Frontier_for_LLMs.pptx
+```
 
 Local source PPTX:
 
 ```text
-/Users/apeters/Documents/acl26_tutorial_deck/codex_ppt_acl26_tutorial/codex_ppt_acl26_tutorial.pptx
+/Users/apeters/Documents/acl26_tutorial_deck/claude-gen/ACL2026_Tutorial_Data_Frontier_for_LLMs.pptx
 ```
 
 After the repository is pushed and `gh auth login` is complete, upload the PPTX as a release asset:

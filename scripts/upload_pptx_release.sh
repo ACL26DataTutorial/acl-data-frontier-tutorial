@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PPTX="/Users/apeters/Documents/acl26_tutorial_deck/codex_ppt_acl26_tutorial/codex_ppt_acl26_tutorial.pptx"
+PPTX="/Users/apeters/Documents/acl26_tutorial_deck/claude-gen/ACL2026_Tutorial_Data_Frontier_for_LLMs.pptx"
 TAG="${1:-v1.0}"
 TITLE="${2:-ACL Tutorial Deck}"
 
@@ -29,4 +29,3 @@ else
 fi
 
 echo "Uploaded PPTX to GitHub release $TAG."
-
