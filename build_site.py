@@ -320,13 +320,16 @@ def render_index(slides: dict[int, dict]) -> str:
       <div class="container narrow">
         <h2>Abstract</h2>
         <p>
-          Modern LLM capability is increasingly shaped by data decisions: which examples to select, which missing behaviors to synthesize, how to control quality and diversity, and how to make the resulting recipes repeatable. As model architectures and training pipelines become more standardized, data has become a primary frontier for improving reasoning, instruction following, safety, multimodal understanding, and agent behavior.
+          As the development of Large Language Models (LLMs) matures, the focus of the research community is undergoing a critical shift from a purely model-centric to a data-centric paradigm. It is now evident that the quality, diversity, and composition of training data—not merely its scale—are the primary drivers of a model's advanced capabilities, from complex reasoning to reliable instruction following. However, acquiring and curating such high-quality data remains a significant bottleneck.
         </p>
         <p>
-          This tutorial presents a practical data-centric lifecycle for large language models. It first introduces how pretraining mixtures, post-training data, evaluation data, and deployment feedback interact. It then studies advanced selection and curation methods, including web-scale filtering, deduplication, LLM-as-judge signals, data value estimation, and multimodal selection. The second half focuses on data synthesis, from self-instruct and explanation traces to preference data, multimodal reasoning data, GUI and web-agent data, and multi-agent generation pipelines.
+          This tutorial provides a comprehensive and practical guide to the state-of-the-art in data research directions for LLMs. We structure the tutorial around the two core pillars of modern data strategy: intelligent data selection and advanced data synthesis.
         </p>
         <p>
-          The final part connects these methods to open-source infrastructure such as DataFlow, MinerU, OpenDataLab, and OpenDataArena. Attendees should leave with a concrete way to diagnose model failures as data problems, choose between selection and synthesis, and evaluate whether a data intervention actually changed model behavior.
+          In the first part, we delve into methods for curating the most valuable information from vast, noisy datasets, covering techniques like LLM-as-a-judge for automated quality filtering and active learning for maximizing annotation efficiency. The second part explores the synthetic data revolution, detailing paradigms that range from generating complex reasoning traces, such as Chain-of-Thought, to deploying sophisticated multi-agent workflows that can autonomously create high-quality, diverse instruction data from raw seeds.
+        </p>
+        <p>
+          Finally, we will conclude with a practical overview of open-source tools and platforms that facilitate these data-centric workflows, empowering researchers and practitioners to build better models through better data. Attendees will leave with a principled framework and actionable insights for designing and implementing the advanced data strategies required to build the next generation of powerful, specialized, and aligned LLMs.
         </p>
       </div>
     </section>
