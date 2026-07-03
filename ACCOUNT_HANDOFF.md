@@ -92,5 +92,6 @@ Check:
 - Homepage opens.
 - Author portraits render.
 - Download Slides points to the `ACL2026_Tutorial_Data_Frontier_for_LLMs.pptx` release asset.
+- Tutorial Recording appears and points to `acl26_data_tutorial_record_trimmed.mp4`.
 - Representative Examples show selected pages from the current 122-slide deck.
 - References and BibTeX render near the bottom.

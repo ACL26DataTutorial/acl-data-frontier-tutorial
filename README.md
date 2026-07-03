@@ -94,6 +94,22 @@ After the repository is pushed and `gh auth login` is complete, upload the PPTX 
 ./scripts/upload_pptx_release.sh
 ```
 
+## Tutorial Recording
+
+The trimmed recording is uploaded to GitHub Releases and embedded on the website with an HTML video player.
+
+Release asset:
+
+```text
+https://github.com/ACL26DataTutorial/acl-data-frontier-tutorial/releases/download/v1.0/acl26_data_tutorial_record_trimmed.mp4
+```
+
+Local source video:
+
+```text
+/Users/apeters/Documents/acl26_tutorial_deck/claude-gen/acl26_data_tutorial_record_trimmed.mp4
+```
+
 ## Account Note
 
 GitHub and email account creation require personal verification, credentials, and often CAPTCHA or email/SMS checks. The site is ready for publishing once the repository owner completes account creation and provides repository access or runs the commands above.

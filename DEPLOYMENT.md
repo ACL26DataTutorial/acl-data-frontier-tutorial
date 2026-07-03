@@ -60,6 +60,7 @@ After deployment, verify:
 
 - The homepage loads.
 - Author portraits render.
+- The Tutorial Recording player appears and the release asset supports playback/range requests.
 - Representative Examples show selected pages from the current 122-slide deck.
 - References and BibTeX render near the bottom.
 - The PPTX release asset downloads correctly.

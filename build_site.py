@@ -19,6 +19,7 @@ EXAMPLE_SOURCES = ASSETS / "example_sources"
 AUTHOR_IMAGES = ASSETS / "authors"
 
 PPTX_URL = "https://github.com/ACL26DataTutorial/acl-data-frontier-tutorial/releases/download/v1.0/ACL2026_Tutorial_Data_Frontier_for_LLMs.pptx"
+VIDEO_URL = "https://github.com/ACL26DataTutorial/acl-data-frontier-tutorial/releases/download/v1.0/acl26_data_tutorial_record_trimmed.mp4"
 REPO_URL = "https://github.com/ACL26DataTutorial/acl-data-frontier-tutorial"
 PAGES_URL = "https://acl26datatutorial.github.io/acl-data-frontier-tutorial/"
 
@@ -310,6 +311,7 @@ def render_index(slides: dict[int, dict]) -> str:
 
         <div class="buttons">
           <a class="button primary" href="{PPTX_URL}">Download Slides</a>
+          <a class="button" href="#recording">Watch Recording</a>
         </div>
       </div>
     </section>
@@ -326,6 +328,21 @@ def render_index(slides: dict[int, dict]) -> str:
         <p>
           The final part connects these methods to open-source infrastructure such as DataFlow, MinerU, OpenDataLab, and OpenDataArena. Attendees should leave with a concrete way to diagnose model failures as data problems, choose between selection and synthesis, and evaluate whether a data intervention actually changed model behavior.
         </p>
+      </div>
+    </section>
+
+    <section class="section alt" id="recording">
+      <div class="container narrow">
+        <h2>Tutorial Recording</h2>
+        <p class="section-intro">The full tutorial recording is available for browser preview. The video is hosted as a GitHub Release asset, so initial loading may take a few seconds.</p>
+        <div class="video-frame">
+          <video controls preload="metadata">
+            <source src="{VIDEO_URL}" type="video/mp4">
+          </video>
+        </div>
+        <div class="buttons compact">
+          <a class="button" href="{VIDEO_URL}">Open Video</a>
+        </div>
       </div>
     </section>
 

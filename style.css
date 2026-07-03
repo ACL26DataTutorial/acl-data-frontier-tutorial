@@ -163,6 +163,10 @@ h3 {
   margin-top: 24px;
 }
 
+.buttons.compact {
+  margin-top: 16px;
+}
+
 .button {
   display: inline-flex;
   min-height: 42px;
@@ -254,6 +258,21 @@ h3 {
 .section-intro {
   max-width: 820px;
   margin-bottom: 22px;
+}
+
+.video-frame {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #0f172a;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.video-frame video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0f172a;
 }
 
 .examples {
